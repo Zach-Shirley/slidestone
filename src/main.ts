@@ -32,7 +32,7 @@ const muralSvg = (m: number, n: number, v: number) => {
 function fit() {
   const n = tray.n;
   const tipH = innerHeight > 520 ? 30 : 0;
-  const W = Math.floor(Math.max(180, Math.min(innerWidth - 44, innerHeight - 130 - tipH, 560)));
+  const W = Math.floor(Math.max(180, Math.min(innerWidth - 44, innerHeight - 146 - tipH, 560)));
   G = Math.max(3, Math.round(W / 70));
   S = (W - G * (n - 1)) / n;
   const t = $('tray');
@@ -84,13 +84,14 @@ function place(instant = false) {
 
 function act(fn: () => number) {
   if (done || $('game').hidden || anyOpen()) return;
+  if (peekHeld) peek(false);
   const homeBefore = tray.tiles.filter((v, i) => v && v === i + 1).length;
   fn();
   for (const e of tray.drain()) {
     if (e.type === 'slide') {
       sfx('slide', e.count);
       if (!started) { started = performance.now(); timerId = window.setInterval(tick, 250); }
-    } else if (e.type === 'bump') sfx('bump');
+    } else if (e.type === 'bump') { sfx('bump'); const t = $('tray'); t.classList.remove('nudge'); void t.offsetWidth; t.classList.add('nudge'); }
     else if (e.type === 'solved') solved();
   }
   const homeAfter = tray.tiles.filter((v, i) => v && v === i + 1).length;
@@ -137,12 +138,28 @@ function solved() {
 }
 
 // ---------- peek ----------
-let peekHeld = false;
-function peek(on: boolean) { if (done && on) return; peekHeld = on; $('peek').hidden = !on; }
+// A tap shows the finished tray for a moment (tap again to hide); holding shows it until you let go.
+let peekHeld = false, peekDown = 0, peekTimer = 0;
+function peek(on: boolean) {
+  clearTimeout(peekTimer);
+  if (done && on) return;
+  peekHeld = on; $('peek').hidden = !on;
+  $('peek-btn').classList.toggle('on', on);
+}
 const pb = $('peek-btn');
-pb.addEventListener('pointerdown', e => { e.preventDefault(); unlock(); peek(true); });
-for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) pb.addEventListener(ev, () => peek(false));
-pb.addEventListener('click', e => { if (e.detail === 0) { peek(true); setTimeout(() => peek(false), 1200); } });
+pb.addEventListener('pointerdown', e => {
+  e.preventDefault(); unlock();
+  if (peekHeld) { peek(false); peekDown = 0; return; }
+  peek(true); peekDown = performance.now();
+});
+pb.addEventListener('pointerup', () => {
+  if (!peekDown) return;
+  if (performance.now() - peekDown > 350) peek(false);
+  else peekTimer = window.setTimeout(() => peek(false), 2000);
+  peekDown = 0;
+});
+pb.addEventListener('pointercancel', () => { peekDown = 0; peek(false); });
+pb.addEventListener('click', e => { if (e.detail === 0) { peek(!peekHeld); if (peekHeld) peekTimer = window.setTimeout(() => peek(false), 2000); } });
 
 // ---------- overlays ----------
 const OVERLAYS = ['menu', 'trays', 'how', 'end'];

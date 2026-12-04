@@ -1,6 +1,6 @@
 # Slidestone
 
-**Status: Finished (v1.0, December 2026).** Playable on desktop and phones, installable, plays offline.
+**Status: Finished (v1.1, December 2026).** Playable on desktop and phones, installable, plays offline.
 
 A sliding stone puzzle in a hidden temple. Slide carved rune stones around a mossy tray until they read 1, 2, 3… in order, or rebuild one of three ancient murals a stone at a time. Six trays from 3×3 to 5×5.
 
@@ -12,7 +12,7 @@ A sliding stone puzzle in a hidden temple. Slide carved rune stones around a mos
 
 - The tray has one empty spot. Tap or click a stone next to it to slide it in. Tap a stone further along the same row or column and the whole line slides at once.
 - Put the stones in order, left to right and top to bottom, with the empty spot last. Mural trays rebuild a picture instead; each stone has a small number to help.
-- Stones glow green when they're in their home spot. Hold **Peek** to see the finished tray.
+- Stones glow green when they're in their home spot. Tap **Peek** to see the finished tray for a moment, or hold it.
 - Each stone you slide is one move. Fewer moves earn more stars. Your stars, best moves and best time are saved for each tray.
 - **6 trays**: Apprentice Runes and Sun Temple (3×3), Adept Runes and Moon Owl (4×4), Master Runes and Koi Pond (5×5). All are open from the start.
 - Keyboard: arrows or WASD slide the stone next to the gap in that direction. Hold Space or H to peek, N deals again, Esc goes back. Enter starts the next tray on the end screen.
@@ -37,7 +37,7 @@ Vite and TypeScript with no runtime dependencies. The stones are real buttons th
 
 - `npm test` (7 tests): every size deals a solvable, scrambled tray (40 seeds each, checked with the inversion-parity rule), whole-line slides and move counts, taps off the gap's lines do nothing, arrow pushes and edge bumps, solving reports once and then locks, and a breadth-first solver finishes five 3×3 deals through the game's own taps in the fewest moves.
 - Headless Chromium (Playwright): how-to, tray list and 5×5 trays at 1280×720, 390×844 and 844×390 with no page scroll; a 3×3 solved through real clicks in the fewest moves (14), with a bump and a held peek; the end screen (Space can't press a button, Enter starts the next tray); a mural finished with an arrow key; a whole-row slide on 4×4; records saved after reload. No console errors.
-- A separate AI agent play-tested the live site in a browser.
+- A separate AI agent play-tested the live site in a browser (a 3×3 solved with real clicks, a mural, multi-stone slides, keyboard, saving, three screen sizes). Fixed in v1.1 from its report: a quick tap on Peek now shows the finished tray (before, it only worked while held), the tray list fits a phone screen, mural numbers sit on dark tags so they read on pale sky, a blocked move nudges the tray, and the tip line no longer clips at 1280×720.
 - Not tested: real phones and how the music sounds on phone speakers.
 
 ## Known limitations
