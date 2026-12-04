@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#173a33" />
+    <meta name="description" content="Slidestone: slide the rune stones on a mossy temple tray back into order, or rebuild an ancient mural one stone at a time." />
+    <meta property="og:title" content="Slidestone" />
+    <meta property="og:description" content="A sliding stone puzzle in a hidden temple. Numbers or murals, 3×3 to 5×5." />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <title>Slidestone</title>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+
+    <main class="game" id="game" hidden>
+      <div class="bar">
+        <div class="pill"><span class="lbl">Moves</span><b id="moves">0</b></div>
+        <div class="pill"><span class="lbl">Time</span><b id="time">0:00</b></div>
+        <div class="pill par" id="par"></div>
+      </div>
+      <div class="tray-wrap"><div class="tray" id="tray" aria-label="Stone tray"></div><div class="peek" id="peek" hidden></div></div>
+      <div class="bar">
+        <button class="chip" id="peek-btn" type="button">👁 Peek</button>
+        <button class="chip" id="new-btn" type="button">↻ New deal</button>
+        <button class="chip" id="menu-btn" type="button">☰ Trays</button>
+      </div>
+      <p class="tip" id="tip"></p>
+    </main>
+    <div class="banner" id="banner"></div>
+
+    <section class="overlay" id="menu">
+      <div class="panel">
+        <h1 class="logo">Slide<span>stone</span></h1>
+        <p class="tag">Slide the temple stones back into order.</p>
+        <button class="btn primary" id="play" type="button">Play</button>
+        <button class="btn" id="how-btn" type="button">How to play</button>
+        <div class="toggles">
+          <button class="chip" id="music-btn" type="button" aria-pressed="true">♪ Music</button>
+          <button class="chip" id="sfx-btn" type="button" aria-pressed="true">🔊 Sound</button>
+        </div>
+        <p class="records" id="records"></p>
+      </div>
+    </section>
+
+    <section class="overlay" id="trays" hidden>
+      <div class="panel wide">
+        <h2>Choose a tray <span class="stars-total" id="stars-total"></span></h2>
+        <div class="level-grid" id="tray-grid"></div>
+        <button class="btn" id="trays-back" type="button">Back</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="how" hidden>
+      <div class="panel">
+        <h2>How to play</h2>
+        <ul class="how">
+          <li>The tray has one empty spot. <b>Tap a stone</b> next to it to slide it in. Tap a stone further along the same row or column to slide the whole line at once.</li>
+          <li>Put the stones in order: <b>1, 2, 3…</b> left to right, top to bottom, with the empty spot last. Mural trays rebuild a picture instead (small numbers help).</li>
+          <li>Stones glow green when they're home. <b>Peek</b> shows the finished tray.</li>
+          <li>Each stone you slide is one move. Fewer moves earn more stars.</li>
+          <li>Keyboard: <b>arrows or WASD</b> slide the stone next to the gap in that direction. <b>Space</b> or <b>H</b> peeks, <b>N</b> deals again, Esc goes back.</li>
+        </ul>
+        <button class="btn primary" id="how-close" type="button">Got it</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="end" hidden>
+      <div class="panel">
+        <h2 id="end-title">Solved!</h2>
+        <div class="end-stars" id="end-stars"></div>
+        <p class="tag" id="end-text"></p>
+        <button class="btn primary" id="end-primary" type="button">Next tray</button>
+        <button class="btn" id="end-again" type="button">Play again</button>
+        <button class="btn" id="end-secondary" type="button">Trays</button>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
