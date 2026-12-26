@@ -2,6 +2,7 @@ import './style.css';
 import { Tray, pars, stars, type Dir } from './engine';
 import { MURALS, MURAL_DEFS, RUNES } from './art';
 import { getPrefs, setMusic, setSfx, sfx, unlock } from './audio';
+import { load, save } from './storage';
 
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 $('defs').innerHTML = MURAL_DEFS;
@@ -15,13 +16,13 @@ const TRAYS: TrayDef[] = [
 interface Rec { stars: number; moves: number; time: number }
 const store = {
   get recs(): Record<number, Rec> { try { return JSON.parse(localStorage.getItem('slidestone.recs') || '{}'); } catch { return {}; } },
-  set recs(v: Record<number, Rec>) { localStorage.setItem('slidestone.recs', JSON.stringify(v)); },
+  set recs(v: Record<number, Rec>) { save('slidestone.recs', JSON.stringify(v)); },
 };
 
 let idx = 0;
 let tray = new Tray(3, 1);
 let stones: HTMLButtonElement[] = [];   // index = stone number (1..n²-1)
-let S = 80, G = 6, started = 0, elapsed = 0, timerId = 0, done = false, cursor = -1;
+let S = 80, G = 6, started = 0, elapsed = 0, timerId = 0, endTimer = 0, hiddenAt = 0, done = false, cursor = -1;
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const muralSvg = (m: number, n: number, v: number) => {
@@ -99,10 +100,16 @@ function act(fn: () => number) {
   place();
 }
 function tick() { elapsed = (performance.now() - started) / 1000; $('time').textContent = fmt(elapsed); }
+// time spent in another tab doesn't count
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = performance.now(); return; }
+  if (started && !done && hiddenAt) { started += performance.now() - Math.max(hiddenAt, started); tick(); }
+  hiddenAt = 0;
+});
 
 function start(i: number) {
   idx = i; done = false; started = 0; elapsed = 0; cursor = -1;
-  clearInterval(timerId);
+  clearInterval(timerId); clearTimeout(endTimer);
   tray = new Tray(TRAYS[i].n, (Math.random() * 1e9) | 0);
   hideAll();
   $('game').hidden = false;
@@ -127,7 +134,7 @@ function solved() {
   store.recs = recs;
   if (isBest && prev) sfx('best');
   const p = pars(tray.n);
-  setTimeout(() => {
+  endTimer = window.setTimeout(() => {
     $('end-title').textContent = TRAYS[idx].mural !== null ? 'Mural restored!' : 'Stones in order!';
     $('end-stars').innerHTML = '★'.repeat(s) + '<i>' + '★'.repeat(3 - s) + '</i>';
     $('end-text').innerHTML = `${tray.moves} move${tray.moves === 1 ? "" : "s"} in ${fmt(elapsed)}. ★★★ at ${p.three} or fewer, ★★ at ${p.two}.<br>` +
@@ -178,7 +185,7 @@ function syncToggles() {
 }
 const totalStars = () => Object.values(store.recs).reduce((a, r) => a + (r.stars || 0), 0);
 function openMenu() {
-  clearInterval(timerId);
+  clearInterval(timerId); clearTimeout(endTimer);
   $('game').hidden = true;
   const solvedCount = Object.keys(store.recs).length;
   $('records').textContent = solvedCount ? `★ ${totalStars()}/${TRAYS.length * 3} · ${solvedCount} of ${TRAYS.length} trays solved` : '';
@@ -186,7 +193,7 @@ function openMenu() {
   show('menu');
 }
 function openTrays() {
-  clearInterval(timerId);
+  clearInterval(timerId); clearTimeout(endTimer);
   $('game').hidden = true;
   $('stars-total').textContent = `★ ${totalStars()}/${TRAYS.length * 3}`;
   const grid = $('tray-grid'); grid.innerHTML = '';
@@ -209,7 +216,7 @@ const click = (id: string, fn: () => void) => $(id).addEventListener('click', ()
 click('play', openTrays);
 click('trays-back', openMenu);
 click('how-btn', () => show('how'));
-click('how-close', () => { localStorage.setItem('slidestone.seenHow', '1'); openMenu(); });
+click('how-close', () => { save('slidestone.seenHow', '1'); openMenu(); });
 click('menu-btn', openTrays);
 click('new-btn', () => start(idx));
 click('end-primary', () => (idx + 1 < TRAYS.length ? start(idx + 1) : openTrays()));
@@ -224,7 +231,7 @@ addEventListener('keydown', e => {
   unlock();
   const k = e.key.toLowerCase();
   if (k === 'escape') {
-    if (!$('how').hidden) { localStorage.setItem('slidestone.seenHow', '1'); return openMenu(); }
+    if (!$('how').hidden) { save('slidestone.seenHow', '1'); return openMenu(); }
     if (!$('trays').hidden) return openMenu();
     if (!$('game').hidden || !$('end').hidden) return openTrays();
     return;
@@ -240,7 +247,7 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { const k = e.key.toLowerCase(); if ((k === ' ' || k === 'h') && peekHeld) peek(false); });
 
-if (!localStorage.getItem('slidestone.seenHow')) show('how'); else openMenu();
+if (!load('slidestone.seenHow')) show('how'); else openMenu();
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   addEventListener('load', () => navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {}));
