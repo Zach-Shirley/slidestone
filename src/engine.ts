@@ -54,6 +54,9 @@ export class Tray {
     } while (misplaced(this.tiles) < Math.min(n * n - 1, n * 2));
   }
 
+  /** Stones that never slide (only some water trays have them). */
+  stuck(_i: number) { return false; }
+
   /** Tap a stone: if it shares a row or column with the gap, it and the stones between slide over. */
   tap(i: number) {
     if (this.solved) return 0;
@@ -61,6 +64,7 @@ export class Tray {
     const sameRow = Math.floor(i / n) === Math.floor(g / n), sameCol = i % n === g % n;
     if (i === g || (!sameRow && !sameCol)) { this.events.push({ type: 'bump' }); return 0; }
     const step = sameRow ? (i > g ? 1 : -1) : (i > g ? n : -n);
+    for (let at = g; at !== i;) { at += step; if (this.stuck(at)) { this.events.push({ type: 'bump' }); return 0; } }
     const moved: number[] = [];
     let cur = g;
     while (cur !== i) {

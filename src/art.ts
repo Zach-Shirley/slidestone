@@ -61,3 +61,7 @@ export const MURAL_DEFS = `
 </g>`;
 // small decorative rune marks, one picked per stone
 export const RUNES = ['M4 2 L4 14 M4 6 L10 2', 'M2 2 L8 14 L14 2', 'M3 14 L3 2 L11 8 L3 8', 'M8 2 L8 14 M3 6 L13 10', 'M3 3 L13 13 M13 3 L3 13', 'M2 8 L8 2 L14 8 L8 14Z', 'M4 2 L4 14 L12 14', 'M3 2 L13 2 L8 9 L8 14'];
+// Water trays: the carved channel for each stone shape (viewBox 0 0 100 100), and the drop and lily on the rim.
+export const CHANNELS: Record<string, string> = { o: '', '-': 'M-2 50H102', '|': 'M50 -2V102', L: 'M50 -2Q50 50 102 50', J: 'M50 -2Q50 50 -2 50', '7': 'M-2 50Q50 50 50 102', r: 'M102 50Q50 50 50 102' };
+export const DROP = '<path d="M50 12C68 38 78 50 78 64a28 28 0 0 1-56 0C22 50 32 38 50 12Z" fill="#5fd0f0"/><path d="M36 62a15 15 0 0 0 12 17" stroke="#e8fbff" stroke-width="6" fill="none" stroke-linecap="round"/>';
+export const LILY = '<g fill="#ff9cc4" stroke="#b84f80" stroke-width="2"><path d="M50 78C22 74 12 56 12 42c16 2 30 14 38 36Z"/><path d="M50 78c28-4 38-22 38-36-16 2-30 14-38 36Z"/><path d="M50 78C30 62 30 36 38 24c12 10 16 30 12 54Z"/><path d="M50 78c20-16 20-42 12-54-12 10-16 30-12 54Z"/></g><path d="M50 80C38 62 40 36 50 18c10 18 12 44 0 62Z" fill="#ffd0e2" stroke="#b84f80" stroke-width="2"/>';

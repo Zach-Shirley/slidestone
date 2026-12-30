@@ -34,7 +34,7 @@
     <section class="overlay" id="menu">
       <div class="panel">
         <h1 class="logo">Slide<span>stone</span></h1>
-        <p class="tag">Slide the temple stones back into order.</p>
+        <p class="tag">Run water through the temple stones, or slide them back into order.</p>
         <button class="btn primary" id="play" type="button">Play</button>
         <button class="btn" id="how-btn" type="button">How to play</button>
         <div class="toggles">
@@ -48,6 +48,7 @@
     <section class="overlay" id="trays" hidden>
       <div class="panel wide">
         <h2>Choose a tray <span class="stars-total" id="stars-total"></span></h2>
+        <div class="toggles tabs"><button class="chip" id="tab-water" type="button">Water</button><button class="chip" id="tab-runes" type="button">Numbers and murals</button></div>
         <div class="level-grid" id="tray-grid"></div>
         <button class="btn" id="trays-back" type="button">Back</button>
       </div>
@@ -58,10 +59,11 @@
         <h2>How to play</h2>
         <ul class="how">
           <li>The tray has one empty spot. <b>Tap a stone</b> next to it to slide it in. Tap a stone further along the same row or column to slide the whole line at once.</li>
-          <li>Put the stones in order: <b>1, 2, 3…</b> left to right, top to bottom, with the empty spot last. Mural trays rebuild a picture instead (small numbers help).</li>
-          <li>Stones glow green when they're home. Tap <b>Peek</b> to see the finished tray for a moment, or hold it.</li>
+          <li><b>Water trays:</b> join the channels so water runs from the drop to the lily.</li>
+          <li><b>Number trays:</b> put the stones in order, 1, 2, 3…, with the empty spot last. <b>Mural trays</b> rebuild a picture. Stones glow green when they're home.</li>
+          <li>Tap <b>Peek</b> to see the finished tray for a moment, or hold it.</li>
           <li>Each stone you slide is one move. Fewer moves earn more stars.</li>
-          <li>Keyboard: <b>arrows or WASD</b> slide the stone next to the gap in that direction. <b>Space</b> or <b>H</b> peeks, <b>N</b> deals again, Esc goes back.</li>
+          <li>Keyboard: <b>arrows or WASD</b> slide the stone next to the gap in that direction. <b>Space</b> or <b>H</b> peeks, <b>N</b> starts again, Esc goes back.</li>
         </ul>
         <button class="btn primary" id="how-close" type="button">Got it</button>
       </div>

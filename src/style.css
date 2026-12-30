@@ -132,3 +132,38 @@ body { background: radial-gradient(110% 80% at 50% 0%, #2f6a5a 0%, #1a4038 50%, 
   #trays .level em:nth-of-type(1) { font-size: 10px; }
   #trays h2 { font-size: 20px; margin: 0 0 4px; }
 }
+
+/* water trays */
+.channel { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.channel path { fill: none; }
+.channel .bed { stroke: #4b4436; stroke-width: 38; }
+.channel .water { stroke: #46bfe2; stroke-width: 26; opacity: 0; }
+.wet .channel .water { opacity: 1; transition: opacity 0.2s calc(var(--k, 0) * 70ms + 90ms); }
+.channel .lily path { fill: #8fae6a; stroke: #40562c; }
+.channel .lily { transform: translate(22px, 20px) scale(0.56); }
+.wet .channel .lily path { fill: #ffa6ca; stroke: #a8436f; transition: fill 0.3s calc(var(--k, 0) * 70ms + 200ms); }
+.stone.fixed { background: linear-gradient(150deg, #6f7f86, #4d5b62 60%, #3a464c); cursor: default; }
+.bolts { position: absolute; inset: 7%; background: radial-gradient(circle, #c9d6da 0 40%, #20292d 46% 58%, transparent 62%) 0 0 / 18% 18% no-repeat, radial-gradient(circle, #c9d6da 0 40%, #20292d 46% 58%, transparent 62%) 100% 0 / 18% 18% no-repeat, radial-gradient(circle, #c9d6da 0 40%, #20292d 46% 58%, transparent 62%) 0 100% / 18% 18% no-repeat, radial-gradient(circle, #c9d6da 0 40%, #20292d 46% 58%, transparent 62%) 100% 100% / 18% 18% no-repeat; }
+.port { position: absolute; z-index: 2; border-radius: 50%; background: #12332c; box-shadow: 0 0 0 3px #8a7556, 0 3px 8px rgba(0, 0, 0, 0.5); pointer-events: none; }
+.port svg { position: absolute; inset: 8%; width: 84%; height: 84%; }
+#spring { box-shadow: 0 0 0 3px #5fd0f0, 0 3px 8px rgba(0, 0, 0, 0.5); }
+#pool { box-shadow: 0 0 0 3px #ff9cc4, 0 3px 8px rgba(0, 0, 0, 0.5); }
+#pool.wet { animation: bloom 0.7s 0.4s ease-out; background: #1f7f9c; }
+@keyframes bloom { 40% { transform: scale(1.5); } }
+.game.water { gap: 20px; }
+.peek .grid.done span { position: relative; overflow: hidden; background: linear-gradient(150deg, #cfc9b8, #9c9686 60%, #7e786a); }
+.peek .grid.done span.gap { background: none; }
+.tabs .chip[aria-pressed='true'] { background: rgba(255, 210, 122, 0.3); border-color: var(--warm); }
+.tabs .chip[aria-pressed='false'] { opacity: 0.8; }
+#trays .panel { touch-action: pan-y; }
+#trays .level-grid.water { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.level .mini.channels > * { position: relative; inset: auto; background: #b8b2a2; border-radius: 1px; }
+.level .mini.channels .gap { background: none; }
+.level-grid.water .level { position: relative; padding: 10px 4px 8px; }
+.level-grid.water .level b { font-size: 17px; line-height: 1; }
+@media (max-width: 520px) { #trays .level-grid.water { grid-template-columns: repeat(3, 1fr); } }
+@media (max-height: 520px) {
+  #trays .level-grid.water { grid-template-columns: repeat(6, 1fr); }
+  .game.water { gap: 14px; }
+  .game.water .tip { display: block; position: fixed; left: 14px; top: 50%; transform: translateY(-50%); width: calc((100vw - 330px) / 2 - 24px); font-size: 14px; line-height: 1.4; }
+}
