@@ -149,8 +149,8 @@ body { background: radial-gradient(110% 80% at 50% 0%, #2f6a5a 0%, #1a4038 50%, 
 #spring { box-shadow: 0 0 0 3px #5fd0f0, 0 3px 8px rgba(0, 0, 0, 0.5); }
 #pool { box-shadow: 0 0 0 3px #ff9cc4, 0 3px 8px rgba(0, 0, 0, 0.5); }
 #pool.wet { animation: bloom 0.7s 0.4s ease-out; background: #1f7f9c; }
-@keyframes bloom { 40% { transform: scale(1.5); } }
-.game.water { gap: 20px; }
+@keyframes bloom { 40% { transform: scale(1.25); } }
+.game.water { gap: 26px; }
 .peek .grid.done span { position: relative; overflow: hidden; background: linear-gradient(150deg, #cfc9b8, #9c9686 60%, #7e786a); }
 .peek .grid.done span.gap { background: none; }
 .tabs .chip[aria-pressed='true'] { background: rgba(255, 210, 122, 0.3); border-color: var(--warm); }

@@ -52,7 +52,7 @@ function ports() {
 function fit() {
   const n = tray.n, wet = !!TRAYS[idx].water;
   const tipH = innerHeight > 520 ? 30 : 0;
-  const W = Math.floor(Math.max(180, Math.min(innerWidth - (wet ? 84 : 44), innerHeight - (wet ? 176 : 146) - tipH, 560)));
+  const W = Math.floor(Math.max(180, Math.min(innerWidth - (wet ? 84 : 44), innerHeight - (wet ? 190 : 146) - tipH, 560)));
   G = wet ? 2 : Math.max(3, Math.round(W / 70));
   S = (W - G * (n - 1)) / n;
   const t = $('tray');
@@ -144,8 +144,8 @@ function start(i: number) {
   $('game').hidden = false;
   $('time').textContent = '0:00';
   const p = parsOf(TRAYS[i]);
-  $('par').textContent = `${w ? `${TRAYS[i].name} · ` : ''}★★★ ≤ ${p.three}`;
-  $('tip').textContent = w ? waterTip(i) : TRAYS[i].mural !== null ? 'Rebuild the mural. Tap Peek to see it finished.' : 'Put the stones in order, 1 to ' + (tray.n * tray.n - 1) + ', with the gap last.';
+  $('par').textContent = `★★★ ≤ ${p.three}`;
+  $('tip').textContent = w ? `${TRAYS[i].name}. ${waterTip(i)}` : TRAYS[i].mural !== null ? 'Rebuild the mural. Tap Peek to see it finished.' : 'Put the stones in order, 1 to ' + (tray.n * tray.n - 1) + ', with the gap last.';
   if (!w) banner(`${TRAYS[i].n}×${TRAYS[i].n} · ${TRAYS[i].name}`);
   build();
 }
