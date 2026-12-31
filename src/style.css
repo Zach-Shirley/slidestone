@@ -112,7 +112,7 @@ body { background: radial-gradient(110% 80% at 50% 0%, #2f6a5a 0%, #1a4038 50%, 
 .peek .grid { display: grid; width: 100%; height: 100%; gap: 3px; }
 .peek .grid span { display: grid; place-items: center; background: rgba(200, 230, 176, 0.25); border-radius: 8px; font-weight: 900; color: #e8f4dc; font-size: calc(var(--S) * 0.3); }
 .peek .grid span.gap { background: none; }
-.tip { margin: 0; color: var(--muted); font-size: 13px; text-align: center; min-height: 18px; }
+.tip { margin: 0; color: #e6f2ea; font-size: 16px; line-height: 1.35; text-align: center; text-wrap: balance; min-height: 22px; }
 .level .mini { width: 46px; height: 46px; border-radius: 8px; overflow: hidden; display: grid; gap: 1px; background: #4a3d2e; padding: 2px; }
 .level .mini i { background: #b8b2a2; border-radius: 2px; }
 .level .mini svg { width: 100%; height: 100%; }
@@ -167,3 +167,4 @@ body { background: radial-gradient(110% 80% at 50% 0%, #2f6a5a 0%, #1a4038 50%, 
   .game.water { gap: 14px; }
   .game.water .tip { display: block; position: fixed; left: 14px; top: 50%; transform: translateY(-50%); width: calc((100vw - 330px) / 2 - 24px); font-size: 14px; line-height: 1.4; }
 }
+#end-text { text-wrap: balance; }

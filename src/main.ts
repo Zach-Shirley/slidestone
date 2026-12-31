@@ -51,7 +51,7 @@ function ports() {
 
 function fit() {
   const n = tray.n, wet = !!TRAYS[idx].water;
-  const tipH = innerHeight > 520 ? 30 : 0;
+  const tipH = innerHeight > 520 ? 46 : 0;
   const W = Math.floor(Math.max(180, Math.min(innerWidth - (wet ? 84 : 44), innerHeight - (wet ? 190 : 146) - tipH, 560)));
   G = wet ? 2 : Math.max(3, Math.round(W / 70));
   S = (W - G * (n - 1)) / n;
@@ -173,7 +173,7 @@ function solved() {
   endTimer = window.setTimeout(() => {
     $('end-title').textContent = TRAYS[idx].water ? 'The water runs!' : TRAYS[idx].mural !== null ? 'Mural restored!' : 'Stones in order!';
     $('end-stars').innerHTML = '★'.repeat(s) + '<i>' + '★'.repeat(3 - s) + '</i>';
-    $('end-text').innerHTML = `${tray.moves} move${tray.moves === 1 ? "" : "s"} in ${fmt(elapsed)}. ★★★ at ${p.three} or fewer, ★★ at ${p.two}.<br>` +
+    $('end-text').innerHTML = `${tray.moves} move${tray.moves === 1 ? "" : "s"} in ${fmt(elapsed)}.<br>★★★ at ${p.three} or fewer, ★★ at ${p.two}.<br>` +
       (isBest ? (prev ? `New best! (was ${prev.moves})` : 'First solve!') : `Your best is ${prev!.moves} moves.`);
     $('end-primary').textContent = after(idx) >= 0 ? 'Next tray' : 'All trays';
     show('end');
