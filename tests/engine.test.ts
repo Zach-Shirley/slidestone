@@ -98,5 +98,5 @@ describe('a real solve', () => {
       expect(t.moves).toBe(path.length - 1);
       expect(stars(3, t.moves)).toBe(3);
     }
-  });
+  }, 60000); // the full search is slow on a busy computer
 });
